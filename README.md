@@ -70,5 +70,3 @@ node scripts/verify-browser.mjs
 검증 스크립트는 회원가입으로 새 테스트 계정을 만들어 시연용 일기를 저장합니다. `evidence/`에 실행 결과와 캡처를 남깁니다. 첫 B 접속 증거는 실제 Chrome의 탐색 응답을 기록한 것으로, 인증 요청에서 공개해도 되는 `client_id`만 표시합니다.
 
 암호화와 복호화, 변조 거부, 기존 일기 변환은 `pnpm test`로 확인할 수 있습니다. [실제 실행 검증과 캡처](evidence/encryption-verification.md)도 함께 제공됩니다.
-
-화면의 고운바탕 글꼴은 [Google Fonts 배포본](https://github.com/google/fonts/tree/main/ofl/gowunbatang)을 포함하며, 라이선스는 `public/fonts/OFL.txt`에 있습니다.
