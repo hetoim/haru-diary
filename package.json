@@ -1,0 +1,14 @@
+{
+  "name": "haru-diary",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node scripts/run-local.mjs",
+    "test": "node --test",
+    "app:a": "node --env-file=.local/apps.env src/server.mjs write",
+    "app:b": "node --env-file=.local/apps.env src/server.mjs archive"
+  },
+  "dependencies": { "openid-client": "6.8.9" }
+}

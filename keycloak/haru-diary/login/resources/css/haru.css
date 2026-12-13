@@ -1,0 +1,221 @@
+@font-face {
+  font-family: "Gowun Batang";
+  src: url("../fonts/GowunBatang-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+html.login-pf {
+  color-scheme: light;
+  background: #eee3d4;
+}
+
+.login-pf body {
+  --haru-paper: #fbf5eb;
+  --haru-cover: #f3e8d7;
+  --haru-text: #382820;
+  --haru-secondary: #715549;
+  --haru-rule: #e2d2bf;
+  --haru-ink: #563628;
+  --haru-rust: #90523b;
+  --haru-serif: "Gowun Batang", "AppleMyungjo", Batang, serif;
+  min-height: 100vh;
+  height: auto;
+  margin: 0;
+  padding: clamp(24px, 12vh, 108px) 20px 30px;
+  background: #eee3d4;
+  color: var(--haru-text);
+  font: 15px/1.55 "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+
+.login-pf .login-pf-page {
+  display: grid;
+  grid-template-columns: minmax(210px, .85fr) minmax(300px, 1.15fr);
+  width: min(100%, 820px);
+  margin: 0 auto;
+  padding: 0;
+  border: 1px solid var(--haru-rule);
+  border-radius: 12px;
+  background: var(--haru-paper);
+  box-shadow: 0 16px 48px rgb(61 39 27 / 7%);
+}
+
+.login-pf #kc-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 0;
+  padding: clamp(26px, 5vw, 48px);
+  border-inline-end: 1px solid var(--haru-rule);
+  border-radius: 11px 0 0 11px;
+  background: var(--haru-cover);
+  color: var(--haru-ink);
+}
+
+.login-pf #kc-header-wrapper {
+  margin: 0;
+  padding: 0;
+  color: var(--haru-ink);
+  font: 700 clamp(32px, 5.4vw, 48px)/1.15 var(--haru-serif);
+  letter-spacing: -.075em;
+  text-transform: none;
+}
+
+.login-pf #kc-header-wrapper b { font-weight: inherit; }
+
+.login-pf .login-pf-page .card-pf {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(28px, 6vw, 54px);
+  border: 0;
+  border-radius: 0 11px 11px 0;
+  background: var(--haru-paper);
+  box-shadow: none;
+}
+
+.login-pf .login-pf-page .login-pf-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 25px;
+}
+
+.login-pf #kc-page-title {
+  margin: 0;
+  color: var(--haru-text);
+  font: 700 clamp(22px, 3.5vw, 30px)/1.3 var(--haru-serif);
+  letter-spacing: -.049em;
+  text-align: start;
+}
+
+.login-pf #kc-content, .login-pf #kc-content-wrapper, .login-pf #kc-form, .login-pf #kc-form-wrapper {
+  width: 100%;
+  margin: 0;
+}
+
+.login-pf :is(#kc-form-login, #kc-register-form) .form-group { margin: 0 0 18px; }
+.login-pf :is(#kc-form-login, #kc-register-form) .pf-c-form__label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--haru-secondary);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.login-pf :is(#kc-form-login, #kc-register-form) .pf-c-form-control {
+  min-height: 44px;
+  height: auto;
+  padding: 9px 12px;
+  border: 1px solid #cfbca7;
+  border-radius: 6px;
+  background: #fffaf2;
+  color: var(--haru-text);
+  font-size: 16px;
+  box-shadow: none;
+}
+
+.login-pf :is(#kc-form-login, #kc-register-form) .pf-c-form-control[aria-invalid="true"] {
+  border-color: var(--haru-rust);
+}
+
+.login-pf :is(#kc-form-login, #kc-register-form) .pf-c-input-group { display: flex; align-items: stretch; }
+.login-pf :is(#kc-form-login, #kc-register-form) .pf-c-input-group .pf-c-form-control {
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 6px 0 0 6px;
+}
+
+.login-pf :is(#kc-form-login, #kc-register-form) button[data-password-toggle] {
+  display: grid;
+  min-width: 46px;
+  padding: 0 12px;
+  place-items: center;
+  border: 1px solid #cfbca7;
+  border-inline-start: 0;
+  border-radius: 0 6px 6px 0;
+  background: var(--haru-cover);
+  color: var(--haru-ink);
+}
+
+.login-pf :is(#kc-form-login, #kc-register-form) button[data-password-toggle]::after { border: 0; }
+.login-pf :is(#kc-form-login, #kc-register-form) button[data-password-toggle]:hover { background: #e9d9c3; }
+
+.login-pf #input-error {
+  display: block;
+  margin-top: 7px;
+  color: var(--haru-rust);
+  font-size: 13px;
+}
+
+.login-pf #kc-form-login .login-pf-settings:has(#kc-form-options:empty) { margin: 0; }
+.login-pf #kc-form-login #kc-form-buttons { margin: 8px 0 0; }
+.login-pf #kc-info {
+  margin: 20px 0 0;
+  color: var(--haru-secondary);
+}
+.login-pf #kc-info-wrapper { padding: 0; background: none; }
+.login-pf #kc-registration { text-align: center; font-size: 14px; }
+.login-pf #kc-registration a {
+  display: inline-block;
+  margin-inline-start: 6px;
+  padding-block: 5px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.login-pf body[data-page-id="login-register"] .login-pf-page .login-pf-header {
+  display: block;
+}
+.login-pf body[data-page-id="login-register"] .login-pf-header .subtitle {
+  color: var(--haru-secondary);
+  margin-bottom: 7px;
+  font-size: 12px;
+}
+.login-pf body[data-page-id="login-register"] .login-pf-header [class*="col-"],
+.login-pf #kc-register-form .form-group > [class*="col-"] {
+  width: 100%;
+  float: none;
+  padding-inline: 0;
+}
+.login-pf #kc-register-form .form-group { margin-bottom: 13px; }
+.login-pf #kc-register-form .pf-c-form__label { display: inline-block; }
+.login-pf #kc-register-form .required { color: var(--haru-rust); }
+.login-pf #kc-register-form .pf-m-error { color: var(--haru-rust); }
+.login-pf #kc-register-form #kc-form-options { margin: 4px 0 12px; }
+.login-pf #kc-register-form #kc-form-options a { text-underline-offset: 3px; }
+.login-pf #kc-register-form #kc-form-buttons { margin-top: 8px; }
+.login-pf .pf-c-button.pf-m-primary {
+  min-height: 44px;
+  padding: 10px 16px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: var(--haru-ink);
+  color: #fff8ee;
+  font: 650 14px/1.45 "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+
+.login-pf .pf-c-button.pf-m-primary:hover { background: #6b4938; }
+.login-pf .pf-c-button.pf-m-primary::after { border: 0; }
+.login-pf a { color: var(--haru-ink); }
+.login-pf body :focus-visible {
+  outline: 2px solid var(--haru-ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 620px) {
+  .login-pf body { padding: 22px 16px; }
+  .login-pf .login-pf-page { grid-template-columns: minmax(0, 1fr); max-width: 420px; }
+  .login-pf #kc-header {
+    padding: 24px 26px;
+    border-inline-end: 0;
+    border-block-end: 1px solid var(--haru-rule);
+    border-radius: 11px 11px 0 0;
+  }
+  .login-pf .login-pf-page .card-pf { padding: 27px 25px 30px; border-radius: 0 0 11px 11px; }
+}

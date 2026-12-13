@@ -1,0 +1,144 @@
+@font-face {
+  font-family: "Gowun Batang";
+  src: url("/assets/fonts/GowunBatang-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Gowun Batang";
+  src: url("/assets/fonts/GowunBatang-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+html { color-scheme: light; }
+body { margin: 0; background: #ede1d2; }
+
+  #haru-diary {
+    color-scheme: light;
+    --haru-page: #fbf5eb;
+    --haru-text: #382820;
+    --haru-soft: #715549;
+    --haru-line: #e4d6c5;
+    --haru-ink: #563628;
+    --haru-on-ink: #fff8ee;
+    --haru-hover: #efe2d1;
+    --haru-button-hover: #684735;
+    --haru-rust: #90523b;
+    --haru-font: "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", system-ui, sans-serif;
+    --haru-paper-font: "Gowun Batang", "AppleMyungjo", "Noto Serif CJK KR", Batang, serif;
+    background: var(--haru-page);
+    color: var(--haru-text);
+    font: 15px/1.55 var(--haru-font);
+    border: 1px solid var(--haru-line);
+    border-radius: 10px;
+    overflow: clip;
+  }
+  #haru-diary *, #haru-diary *::before, #haru-diary *::after { box-sizing: border-box; }
+  #haru-diary [hidden] { display: none !important; }
+  #haru-diary h1, #haru-diary h2, #haru-diary p { margin: 0; }
+  #haru-diary h1 { font: 700 clamp(25px, 4vw, 32px)/1.35 var(--haru-font); letter-spacing: -.04em; }
+  #haru-diary h2 { font-weight: 600; }
+  #haru-diary button { font: inherit; color: inherit; border: 0; background: transparent; padding: 8px 11px; border-radius: 4px; }
+  #haru-diary button:hover { background: var(--haru-hover); }
+  #haru-diary :focus-visible { outline: 2px solid var(--haru-ink); outline-offset: 2px; }
+  #haru-diary .haru-header {
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 0 12px;
+    padding-inline: clamp(15px, 4vw, 38px);
+    border-bottom: 1px solid var(--haru-line);
+  }
+  #haru-diary .haru-brand { padding-block: 17px; font: 700 23px/1.25 var(--haru-paper-font); color: var(--haru-ink); letter-spacing: -.055em; white-space: nowrap; }
+  #haru-diary nav { display: flex; align-items: stretch; align-self: stretch; gap: clamp(9px, 3vw, 25px); }
+  #haru-diary nav a { font-size: 14px; color: var(--haru-soft); padding: 14px 4px 12px; border-radius: 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+  #haru-diary nav a[aria-current="page"] { color: var(--haru-ink); border-bottom-color: var(--haru-ink); font-weight: 700; }
+  #haru-diary .haru-account { justify-self: end; display: flex; align-items: center; gap: 7px; color: var(--haru-soft); font-size: 13px; white-space: nowrap; }
+  #haru-diary #haru-sign-out { padding-inline: 5px; }
+  #haru-diary main { padding: clamp(26px, 6.3vw, 61px) clamp(17px, 6vw, 62px); }
+  #haru-diary .haru-editor { display: grid; grid-template-columns: 108px minmax(0, 1fr); max-width: 788px; margin-inline: auto; }
+  #haru-diary .haru-folio { display: grid; align-content: start; gap: 4px; color: var(--haru-soft); padding: 7px 11px 0 0; }
+  #haru-diary .haru-folio-month, #haru-diary .haru-folio-weekday { font-size: 13px; }
+  #haru-diary .haru-folio-day { font: 700 49px/1.04 var(--haru-paper-font); color: var(--haru-rust); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+  #haru-diary .haru-page-content { min-width: 0; border-inline-start: 1px solid var(--haru-line); padding-inline-start: clamp(21px, 5vw, 50px); }
+  #haru-diary .haru-visually-hidden { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+  #haru-diary .haru-detail { color: var(--haru-soft); font-size: 13px; }
+  #haru-diary .haru-writing {
+    position: relative; min-height: 223px; padding: 0 0 24px; outline: none;
+    font: 17px/1.92 var(--haru-paper-font);
+    white-space: pre-wrap; overflow-wrap: anywhere; caret-color: var(--haru-ink);
+  }
+  #haru-diary .haru-writing::first-line {
+    font-weight: 700;
+    font-size: clamp(26px, 4.6vw, 40px); line-height: 1.63; letter-spacing: -.04em;
+  }
+  #haru-diary .haru-writing:focus-visible { box-shadow: -2px 0 var(--haru-ink); margin-inline-start: -10px; padding-inline-start: 10px; }
+  #haru-diary .haru-writing[data-empty="true"]::before {
+    content: attr(data-placeholder); color: var(--haru-soft); position: absolute; pointer-events: none;
+  }
+  #haru-diary .haru-save-line { display: flex; align-items: center; justify-content: space-between; gap: 11px; padding-top: 13px; border-top: 1px solid var(--haru-line); }
+  #haru-diary #haru-save-status[data-state="error"] { color: var(--haru-rust); }
+  #haru-diary .haru-primary { color: var(--haru-on-ink); background: var(--haru-ink); border-radius: 6px; padding: 10px 19px; font-size: 14px; font-weight: 650; white-space: nowrap; }
+  #haru-diary .haru-primary:hover { background: var(--haru-button-hover); }
+  #haru-diary .haru-save { min-width: 102px; }
+  #haru-diary #haru-archive { max-width: 870px; margin: 0 auto; }
+  #haru-diary .haru-columns { display: grid; grid-template-columns: minmax(246px, 300px) minmax(0, 1fr); gap: clamp(20px, 5vw, 48px); align-items: stretch; }
+  #haru-diary .haru-month { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 15px; }
+  #haru-diary .haru-month h2 { font-size: clamp(19px, 2.7vw, 23px); letter-spacing: -.05em; }
+  #haru-diary .haru-month-actions { display: flex; gap: 2px; }
+  #haru-diary .haru-arrow { min-width: 34px; min-height: 36px; display: grid; place-items: center; padding: 4px 6px; font-size: 22px; line-height: 1; color: var(--haru-ink); }
+  #haru-diary .haru-weekdays, #haru-diary .haru-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; text-align: center; }
+  #haru-diary .haru-weekdays { font-size: 12px; color: var(--haru-soft); margin-bottom: 5px; }
+  #haru-diary .haru-day { position: relative; min-height: 38px; padding: 3px; border-radius: 6px; font-variant-numeric: tabular-nums; }
+  #haru-diary .haru-day.has-entry { font-weight: 680; }
+  #haru-diary .haru-day[aria-current="date"] { color: var(--haru-on-ink); background: var(--haru-ink); font-weight: 700; }
+  #haru-diary .haru-day.has-entry::after { content: ""; position: absolute; bottom: 4px; left: calc(50% - 2px); width: 4px; height: 4px; border-radius: 50%; background: var(--haru-rust); }
+  #haru-diary .haru-day[aria-current="date"]::after { background: currentColor; }
+  #haru-diary .haru-reading { min-height: 268px; overflow-wrap: anywhere; border-inline-start: 1px solid var(--haru-line); padding-inline-start: clamp(20px, 5vw, 48px); padding-block-start: 6px; }
+  #haru-diary .haru-reading h2 { font: 700 clamp(25px, 4vw, 37px)/1.38 var(--haru-paper-font); margin: 10px 0 18px; letter-spacing: -.04em; }
+  #haru-diary #haru-reading-body { white-space: pre-wrap; font: 17px/1.92 var(--haru-paper-font); }
+  #haru-diary #haru-signed-out { text-align: center; padding: 45px 0 55px; }
+  #haru-diary #haru-signed-out p { margin: 10px 0 18px; }
+  @media (max-width: 650px) {
+    #haru-diary .haru-editor, #haru-diary .haru-columns { grid-template-columns: minmax(0, 1fr); }
+    #haru-diary .haru-folio { display: flex; align-items: baseline; flex-wrap: wrap; gap: .32em; padding: 0 0 10px; font: 400 13px/1.55 var(--haru-font); }
+    #haru-diary .haru-folio-day { font: inherit; color: inherit; letter-spacing: normal; font-variant-numeric: normal; }
+    #haru-diary .haru-folio-day::after { content: "일"; }
+    #haru-diary .haru-page-content { border: 0; padding-inline-start: 0; }
+    #haru-diary .haru-writing { min-height: 195px; }
+    #haru-diary .haru-reading { min-height: 136px; border-inline-start: 0; border-top: 1px solid var(--haru-line); padding: 19px 0 0; }
+  }
+  @media (max-width: 480px) {
+    #haru-diary .haru-header { grid-template-columns: 1fr auto; }
+    #haru-diary .haru-account { grid-column: 2; grid-row: 1; }
+    #haru-diary nav { grid-column: 1 / -1; }
+    #haru-diary nav a { padding-top: 8px; }
+  }
+  @media (pointer: coarse) {
+    #haru-diary button { min-height: 44px; }
+  }
+
+#haru-diary { max-width: 1080px; min-height: 490px; margin: clamp(12px, 4vh, 38px) auto; }
+#haru-diary a { color: inherit; text-decoration: none; }
+#haru-diary nav a, #haru-diary .haru-day, #haru-diary .haru-arrow {
+  display: grid; place-items: center;
+}
+#haru-diary .haru-day:not([aria-current="date"]):hover, #haru-diary .haru-arrow:hover { background: var(--haru-hover); }
+#haru-diary .haru-day-future,
+#haru-diary .haru-day-future:hover,
+#haru-diary .haru-arrow:disabled,
+#haru-diary .haru-arrow:disabled:hover { color: #9b8577; background: transparent; cursor: default; }
+#haru-diary .haru-day[aria-current="date"], #haru-diary a.haru-primary { color: var(--haru-on-ink); }
+#haru-diary a.haru-primary { display: inline-block; }
+#haru-diary .haru-account form { margin: 0; }
+#haru-diary .haru-save-meta { display: flex; align-items: baseline; gap: 2px 14px; flex-wrap: wrap; }
+#haru-diary a.haru-history-link { color: var(--haru-ink); font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
+#haru-diary a.haru-history-link:hover { color: var(--haru-rust); }
+#haru-diary .haru-empty { color: var(--haru-soft); font-size: 15px; margin: 17px 0 12px; }
+#haru-diary .haru-native {
+  display: block; width: 100%; min-height: 223px; margin: 0 0 14px; padding: 9px;
+  resize: vertical; border: 1px solid var(--haru-line); border-radius: 6px;
+  background: transparent; color: inherit; font: 17px/1.92 var(--haru-paper-font);
+}
+@media (max-width: 1120px) { #haru-diary { margin-inline: clamp(0px, 2vw, 18px); } }
+@media (max-width: 480px) { #haru-diary { margin: 0; border: 0; border-radius: 0; min-height: 100vh; } }
+@media (pointer: coarse) {
+  #haru-diary .haru-day, #haru-diary .haru-arrow, #haru-diary nav a { min-height: 44px; }
+}
